@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>RecordaMed - Recordatorio de Medicamentos</title>
+    <meta name="title" content="RecordaMed - Tu asistente personal de salud">
+    <meta name="description"
+        content="RecordaMed es una aplicación gratuita que te ayuda a organizar y recordar tus tomas de medicamentos. Funciona offline y protege tu privacidad.">
+    <meta name="keywords"
+        content="medicamentos, recordatorio, pastillas, salud, app medica, offline, pwa, pastillero, alarmas medicas">
+    <meta name="author" content="RecordaMed">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#4F46E5">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tu-usuario.github.io/RecordaMed/">
+    <meta property="og:title" content="RecordaMed - Tu asistente personal de salud">
+    <meta property="og:description"
+        content="Organiza y recuerda tus tomas de medicamentos diarios. Totalmente gratuita y offline.">
+    <meta property="og:image" content="https://tu-usuario.github.io/RecordaMed/icon.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://tu-usuario.github.io/RecordaMed/">
+    <meta property="twitter:title" content="RecordaMed - Tu asistente personal de salud">
+    <meta property="twitter:description"
+        content="Organiza y recuerda tus tomas de medicamentos diarios. Totalmente gratuita y offline.">
+    <meta property="twitter:image" content="https://tu-usuario.github.io/RecordaMed/icon.png">
+
+    <!-- Schema.org Markup (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "RecordaMed",
+      "url": "https://tu-usuario.github.io/RecordaMed/",
+      "description": "Aplicación web progresiva (PWA) para el recordatorio de tomas de medicamentos y organización de la salud personal.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Cualquier navegador web, Android, iOS",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Driver.js para el Tutorial -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css" />
+    <script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"></script>
+</head>
+
+<body>
+    <main class="app-container">
+        <header>
+            <div class="header-content">
+                <h1><i data-lucide="activity"></i> RecordaMed</h1>
+                <div style="position: absolute; right: 0; display: flex; gap: 4px;">
+                    <button id="btn-tour" class="icon-btn" style="position: relative;" title="Ver tutorial"
+                        onclick="iniciarTour()">
+                        <i data-lucide="help-circle"></i>
+                    </button>
+                    <button id="toggle-font" class="icon-btn" style="position: relative;" title="Modo letras grandes"
+                        onclick="toggleLargeFont()">
+                        <i data-lucide="a-large-small"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="subtitle">Tu asistente personal de salud</p>
+        </header>
+
+        <section id="card-add" class="add-med-card">
+            <h2><i data-lucide="plus-circle"></i> Nueva Toma</h2>
+            <div class="input-group">
+                <!-- Fila 1: Nombre -->
+                <div class="input-wrapper">
+                    <i data-lucide="pill"></i>
+                    <input id="nombre" type="text" placeholder="Nombre del medicamento (ej. Paracetamol)">
+                </div>
+
+                <!-- Fila 2: Tipo y Dosis -->
+                <div class="input-row">
+                    <div class="input-wrapper">
+                        <i data-lucide="layers"></i>
+                        <select id="tipo">
+                            <option value="pastilla">Pastilla</option>
+                            <option value="jarabe">Jarabe</option>
+                            <option value="inyeccion">Inyección</option>
+                            <option value="gotas">Gotas</option>
+                            <option value="inhalador">Inhalador</option>
+                        </select>
+                    </div>
+                    <div class="input-wrapper">
+                        <i data-lucide="scale"></i>
+                        <input id="dosis" type="text" placeholder="Dosis (ej. 1 ud, 5ml)">
+                    </div>
+                </div>
+
+                <!-- Fila 3: Hora e Instrucciones -->
+                <div class="input-row">
+                    <div class="input-wrapper">
+                        <i data-lucide="clock"></i>
+                        <input id="hora" type="time">
+                    </div>
+                    <div class="input-wrapper">
+                        <i data-lucide="info"></i>
+                        <select id="instrucciones">
+                            <option value="Ninguna">Sin instrucciones</option>
+                            <option value="Con comida">Con comida</option>
+                            <option value="En ayunas">En ayunas</option>
+                            <option value="Antes de dormir">Antes de dormir</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Fila 4: Días de la semana -->
+                <div id="card-days" class="days-selector">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <p class="days-label" style="margin-bottom: 0;">¿Qué días te avisaremos?</p>
+                        <span id="days-summary"
+                            style="font-size: 0.85em; font-weight: 600; color: var(--primary); background: #EEF2FF; padding: 4px 8px; border-radius: 6px;">Todos
+                            los días</span>
+                    </div>
+                    <div class="days-group" id="dias-semana">
+                        <label class="day-checkbox" title="Lunes"><input type="checkbox" value="1" checked
+                                onchange="updateDaysSummary()"> <span>L</span></label>
+                        <label class="day-checkbox" title="Martes"><input type="checkbox" value="2" checked
+                                onchange="updateDaysSummary()"> <span>M</span></label>
+                        <label class="day-checkbox" title="Miércoles"><input type="checkbox" value="3" checked
+                                onchange="updateDaysSummary()"> <span>X</span></label>
+                        <label class="day-checkbox" title="Jueves"><input type="checkbox" value="4" checked
+                                onchange="updateDaysSummary()"> <span>J</span></label>
+                        <label class="day-checkbox" title="Viernes"><input type="checkbox" value="5" checked
+                                onchange="updateDaysSummary()"> <span>V</span></label>
+                        <label class="day-checkbox" title="Sábado"><input type="checkbox" value="6" checked
+                                onchange="updateDaysSummary()"> <span>S</span></label>
+                        <label class="day-checkbox" title="Domingo"><input type="checkbox" value="0" checked
+                                onchange="updateDaysSummary()"> <span>D</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-save" class="btn-primary" onclick="agregar()">
+                <i data-lucide="save"></i> Guardar Recordatorio
+            </button>
+        </section>
+
+        <!-- Filtro rápido de estado -->
+        <div id="card-filters" class="filters">
+            <button class="filter-btn active" id="filter-all" onclick="setFilter('all')">Todos</button>
+            <button class="filter-btn" id="filter-pending" onclick="setFilter('pending')">Pendientes Hoy</button>
+        </div>
+
+        <section id="card-list" class="med-list-section">
+            <h2><i data-lucide="list-todo"></i> Mis Medicamentos</h2>
+            <ul id="lista" class="med-list">
+                <!-- Items se inyectan acá mediante JS -->
+            </ul>
+        </section>
+
+        <section class="tip-section">
+            <div class="tip-card">
+                <i data-lucide="lightbulb" class="tip-icon"></i>
+                <div>
+                    <strong>Consejo del día:</strong>
+                    <p id="consejo-texto">Beber agua es esencial para la absorción de los medicamentos.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registrado correctamente.', reg))
+                    .catch(err => console.error('Error al registrar el Service Worker.', err));
+            });
+        }
+    </script>
+</body>
+
+</html>

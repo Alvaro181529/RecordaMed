@@ -1,0 +1,18 @@
+{
+    "name": "RecordaMed - Recordatorio de Medicamentos",
+    "short_name": "RecordaMed",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F3F4F6",
+    "theme_color": "#4F46E5",
+    "description": "Tu asistente personal de salud para recordar medicamentos de forma simple e intuitiva.",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}
